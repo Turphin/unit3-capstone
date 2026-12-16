@@ -17,10 +17,10 @@ public class Network {
         this.subnet = "192.168.10.0";
         this.cidr = 24;
         this.router = new Router("192.168.10.1");
-        this.dnsServer = "192.168.10.1";
+        this.dnsServer = this.router.getIpAddress();
         this.dhcp = true;
         this.numDevices = 32;
-        this.maxSpeed = 25000.0;
+        this.maxSpeed = 2500.0;
         numNetworks ++;
     }
 
@@ -32,7 +32,7 @@ public class Network {
         this.dnsServer = this.router.getIpAddress();
         this.dhcp = dhcp;
         this.numDevices = 32;
-        this.maxSpeed = 25000.0;
+        this.maxSpeed = 2500.0;
         numNetworks ++;
     }
 

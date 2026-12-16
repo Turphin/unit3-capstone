@@ -15,15 +15,15 @@ public class Router {
         this.manufacturer = "Ubiquiti";
         this.model = "UniFi UDR7";
         this.macAddress = generateMacAddress();
-        this.portSpeed = 25000.0;
-        this.ipAddress = "";
+        this.portSpeed = 2500.0;
+        this.ipAddress = "192.168.10.1";
     }
 
     public Router(String ipAddress) {
         this.manufacturer = "Ubiquiti";
         this.model = "UniFi UDR7";
         this.macAddress = generateMacAddress();
-        this.portSpeed = 25000.0;
+        this.portSpeed = 2500.0;
         this.ipAddress = ipAddress;
     }
 
