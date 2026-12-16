@@ -6,7 +6,7 @@ public class Network {
     private String dnsServer;
     private boolean dhcp;
     private int numDevices;
-    private double maxSpeed;
+    private double maxSpeed; // in Mbps
 
     // static variables
     private static int numNetworks = 0;
@@ -20,7 +20,7 @@ public class Network {
         this.dnsServer = "192.168.10.1";
         this.dhcp = true;
         this.numDevices = 32;
-        this.maxSpeed = 1000.0;
+        this.maxSpeed = 25000.0;
         numNetworks ++;
     }
 
@@ -32,7 +32,7 @@ public class Network {
         this.dnsServer = this.router.getIpAddress();
         this.dhcp = dhcp;
         this.numDevices = 32;
-        this.maxSpeed = 1000.0;
+        this.maxSpeed = 25000.0;
         numNetworks ++;
     }
 
