@@ -6,7 +6,6 @@ public class Network {
     private String dnsServer;
     private boolean dhcp;
     private int numDevices;
-    private int totalCapacity;
     private double maxSpeed;
 
     // static variables
@@ -20,7 +19,6 @@ public class Network {
         this.dnsServer = "192.168.10.1";
         this.dhcp = true;
         this.numDevices = 32;
-        this.totalCapacity = calculateDevicesFromCIDR(cidr)-2;
         this.maxSpeed = 1000.0;
         numNetworks ++;
     }
@@ -32,7 +30,6 @@ public class Network {
         this.dnsServer = this.router.getIpAddress();
         this.dhcp = dhcp;
         this.numDevices = 32;
-        this.totalCapacity = calculateDevicesFromCIDR(cidr)-2;
         this.maxSpeed = 1000.0;
         numNetworks ++;
     }
@@ -44,7 +41,6 @@ public class Network {
         this.dnsServer = dnsServer;
         this.dhcp = dhcp;
         this.numDevices = numDevices;
-        this.totalCapacity = calculateDevicesFromCIDR(cidr)-2;
         this.maxSpeed = maxSpeed;
         numNetworks ++;
     }
@@ -85,11 +81,11 @@ public class Network {
     }
 
     public int getTotalCapacity() {
-        return this.totalCapacity;
+        return calculateDevicesFromCIDR(this.cidr)-2;
     }
 
     public double getUtilization() {
-        return numDevices / totalCapacity;
+        return numDevices / this.getTotalCapacity();
     }
 
     public double getMaxSpeed() {
@@ -100,7 +96,7 @@ public class Network {
         this.subnet = subnet;
         System.out.println("[WARN] Router and device IPs must be updated to the new subnet, or traffic will not be routable!");
     }
-    
+
     public void setNumDevices(int numDevices) {
         this.numDevices = numDevices;
     }
