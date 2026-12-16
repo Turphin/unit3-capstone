@@ -10,7 +10,7 @@ public class Router {
     // static instance variables
     private long macVendorID = 0;
 
-    // class constructors
+    // object constructors
     public Router() {
         this.manufacturer = "";
         this.model = "";
@@ -25,5 +25,10 @@ public class Router {
         this.macAddress = "";
         this.portSpeed = "";
         this.ipAddress = ipAddress;
+    }
+
+    // object methods
+    public String getIpAddress() {
+        return ipAddress;
     }
 }
