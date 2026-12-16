@@ -85,7 +85,7 @@ public class Network {
     }
 
     public int getTotalCapacity() {
-        return this.numDevices;
+        return this.totalCapacity;
     }
 
     public double getUtilization() {
