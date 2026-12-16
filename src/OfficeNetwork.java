@@ -2,7 +2,7 @@ public class OfficeNetwork {
     public static void main(String[] args) {
         Network labNet = new Network();
         Router officeRouter = new Router("10.20.0.1");
-        Network officeNet = new Network("10.20.0.0", 16, officeRouter, officeRouter.getIpAddress(), true, 120, 2500);
+        Network officeNet = new Network("10.20.0.0", 24, officeRouter, officeRouter.getIpAddress(), true, 120, 2500);
 
         System.out.println(labNet);
         System.out.println(officeNet);

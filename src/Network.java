@@ -88,7 +88,10 @@ public class Network {
     }
 
     public double getUtilization() {
-        return numDevices / this.getTotalCapacity();
+        double utilization = (numDevices*1.0) / (this.getTotalCapacity()*1.0);
+        int rounder = (int)(utilization * 1000);
+        utilization = rounder / 1000.0;
+        return utilization;
     }
 
     public double getMaxSpeed() {
@@ -130,7 +133,7 @@ public class Network {
         String result = "";
         result += "Subnet: " + subnet + "/" + cidr + "\n";
         result += "Router: " + router.getIpAddress() + " | DNS Server: " + dnsServer + "\n";
-        result += "Devices: " + numDevices + "/" + this.getTotalCapacity() + " (" + this.getUtilization() + "%)";
+        result += "Devices: " + numDevices + "/" + this.getTotalCapacity() + " (" + this.getUtilization()*100.0 + "%)";
         return result;
     }
 }
