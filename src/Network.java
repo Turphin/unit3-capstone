@@ -72,8 +72,8 @@ public class Network {
         return this.cidr;
     }
 
-    public String getRouter() {
-        return this.router.toString();
+    public Router getRouter() {
+        return this.router;
     }
 
     public String getDnsServer() {
