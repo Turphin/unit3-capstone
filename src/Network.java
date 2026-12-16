@@ -96,6 +96,11 @@ public class Network {
         return this.maxSpeed;
     }
 
+    public void setSubnet(String subnet) {
+        this.subnet = subnet;
+        System.out.println("[WARN] Router and device IPs must be updated to the new subnet, or traffic will not be routable!");
+    }
+    
     public void setNumDevices(int numDevices) {
         this.numDevices = numDevices;
     }
