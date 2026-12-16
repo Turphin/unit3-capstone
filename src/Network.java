@@ -12,6 +12,7 @@ public class Network {
     private static int numNetworks = 0;
 
     // object constructors
+    // no args - typical soho network
     public Network() {
         this.subnet = "192.168.10.0";
         this.cidr = 24;
@@ -23,6 +24,7 @@ public class Network {
         numNetworks ++;
     }
 
+    // partial args - basic info
     public Network(String subnet, int cidr, boolean dhcp) {
         this.subnet = subnet;
         this.cidr = cidr;
@@ -34,6 +36,7 @@ public class Network {
         numNetworks ++;
     }
 
+    // all args - overloaded
     public Network(String subnet, int cidr, Router router, String dnsServer, boolean dhcp, int numDevices, double maxSpeed) {
         this.subnet = subnet;
         this.cidr = cidr;
@@ -97,8 +100,30 @@ public class Network {
         System.out.println("[WARN] Router and device IPs must be updated to the new subnet, or traffic will not be routable!");
     }
 
+    public void setCidr(int cidr) {
+        this.cidr = cidr;
+        System.out.println("[WARN] Router and device IPs must be in the CIDR range, or traffic will not be routable!");
+    }
+
+    public void setRouter(Router router) {
+        this.router = router;
+        System.out.println("[WARN] Router's IP must be in the subnet, or traffic will not be routable!");
+    }
+
+    public void setDnsServer(String dnsServer) {
+        this.dnsServer = dnsServer;
+    }
+
+    public void setDhcp(boolean dhcp) {
+        this.dhcp = dhcp;
+    }
+
     public void setNumDevices(int numDevices) {
         this.numDevices = numDevices;
+    }
+
+    public void setMaxSpeed(double maxSpeed) {
+        this.maxSpeed = maxSpeed;
     }
 
     public String toString() {
