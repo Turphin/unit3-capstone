@@ -10,7 +10,7 @@ public class Network {
     private double utilization;
 
     // static variables
-    private static int numNetworks;
+    private static int numNetworks = 0;
 
     // object constructors
     public Network() {
