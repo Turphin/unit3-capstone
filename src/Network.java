@@ -7,7 +7,6 @@ public class Network {
     private boolean dhcp;
     private int numDevices;
     private int totalCapacity;
-    private double utilization;
     private double maxSpeed;
 
     // static variables
@@ -22,7 +21,6 @@ public class Network {
         this.dhcp = true;
         this.numDevices = 32;
         this.totalCapacity = calculateDevicesFromCIDR(cidr)-2;
-        this.utilization = numDevices / totalCapacity;
         this.maxSpeed = 1000.0;
         numNetworks ++;
     }
@@ -35,7 +33,6 @@ public class Network {
         this.dhcp = dhcp;
         this.numDevices = 32;
         this.totalCapacity = calculateDevicesFromCIDR(cidr)-2;
-        this.utilization = numDevices / totalCapacity;
         this.maxSpeed = 1000.0;
         numNetworks ++;
     }
@@ -48,7 +45,6 @@ public class Network {
         this.dhcp = dhcp;
         this.numDevices = numDevices;
         this.totalCapacity = calculateDevicesFromCIDR(cidr)-2;
-        this.utilization = numDevices / totalCapacity;
         this.maxSpeed = maxSpeed;
         numNetworks ++;
     }
@@ -93,7 +89,7 @@ public class Network {
     }
 
     public double getUtilization() {
-        return this.utilization;
+        return numDevices / totalCapacity;
     }
 
     public double getMaxSpeed() {
