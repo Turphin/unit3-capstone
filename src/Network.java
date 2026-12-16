@@ -128,6 +128,9 @@ public class Network {
 
     public String toString() {
         String result = "";
+        result += "Subnet: " + subnet + "/" + cidr + "\n";
+        result += "Router: " + router.getIpAddress() + " | DNS Server: " + dnsServer + "\n";
+        result += "Devices: " + numDevices + "/" + this.getTotalCapacity() + " (" + this.getUtilization() + "%)";
         return result;
     }
 }
