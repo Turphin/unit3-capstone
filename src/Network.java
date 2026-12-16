@@ -8,6 +8,7 @@ public class Network {
     private int numDevices;
     private int totalCapacity;
     private double utilization;
+    private double maxSpeed;
 
     // static variables
     private static int numNetworks = 0;
@@ -22,6 +23,7 @@ public class Network {
         this.numDevices = 32;
         this.totalCapacity = calculateDevicesFromCIDR(cidr)-2;
         this.utilization = numDevices / totalCapacity;
+        this.maxSpeed = 1000.0;
         numNetworks ++;
     }
 
@@ -34,11 +36,11 @@ public class Network {
         this.numDevices = 32;
         this.totalCapacity = calculateDevicesFromCIDR(cidr)-2;
         this.utilization = numDevices / totalCapacity;
-
+        this.maxSpeed = 1000.0;
         numNetworks ++;
     }
 
-    public Network(String subnet, int cidr, Router router, String dnsServer, boolean dhcp, int numDevices) {
+    public Network(String subnet, int cidr, Router router, String dnsServer, boolean dhcp, int numDevices, double maxSpeed) {
         this.subnet = subnet;
         this.cidr = cidr;
         this.router = router;
@@ -47,7 +49,7 @@ public class Network {
         this.numDevices = numDevices;
         this.totalCapacity = calculateDevicesFromCIDR(cidr)-2;
         this.utilization = numDevices / totalCapacity;
-
+        this.maxSpeed = maxSpeed;
         numNetworks ++;
     }
 
@@ -56,20 +58,54 @@ public class Network {
         return (int)(Math.pow(2,(32-cidr)));
     }
 
+
     public static int getNumNetworks() {
         return Network.numNetworks;
     }
 
     // object methods
-    public double getUtilization() {
-        return this.utilization;
+    public String getSubnet() {
+        return this.subnet;
+    }
+
+    public int getCidr() {
+        return this.cidr;
+    }
+
+    public String getRouter() {
+        return this.router.toString();
+    }
+
+    public String getDnsServer() {
+        return this.dnsServer;
+    }
+
+    public boolean isDhcp() {
+        return this.dhcp;
     }
 
     public int getNumDevices() {
         return this.numDevices;
     }
 
+    public int getTotalCapacity() {
+        return this.numDevices;
+    }
+
+    public double getUtilization() {
+        return this.utilization;
+    }
+
+    public double getMaxSpeed() {
+        return this.maxSpeed;
+    }
+
     public void setNumDevices(int numDevices) {
         this.numDevices = numDevices;
+    }
+
+    public String toString() {
+        String result = "";
+        return result;
     }
 }

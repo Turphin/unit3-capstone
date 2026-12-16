@@ -31,4 +31,9 @@ public class Router {
     public String getIpAddress() {
         return ipAddress;
     }
+
+    public String toString() {
+        String result = "";
+        return result;
+    }
 }
