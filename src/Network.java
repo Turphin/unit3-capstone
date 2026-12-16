@@ -9,6 +9,9 @@ public class Network {
     private int totalCapacity;
     private double utilization;
 
+    // static variables
+    private static int numNetworks;
+
     // object constructors
     public Network() {
         this.subnet = "192.168.10.0";
@@ -19,6 +22,7 @@ public class Network {
         this.numDevices = 32;
         this.totalCapacity = calculateDevicesFromCIDR(cidr)-2;
         this.utilization = numDevices / totalCapacity;
+        numNetworks ++;
     }
 
     public Network(String subnet, int cidr, boolean dhcp) {
@@ -30,6 +34,8 @@ public class Network {
         this.numDevices = 32;
         this.totalCapacity = calculateDevicesFromCIDR(cidr)-2;
         this.utilization = numDevices / totalCapacity;
+
+        numNetworks ++;
     }
 
     public Network(String subnet, int cidr, Router router, String dnsServer, boolean dhcp, int numDevices) {
@@ -41,11 +47,17 @@ public class Network {
         this.numDevices = numDevices;
         this.totalCapacity = calculateDevicesFromCIDR(cidr)-2;
         this.utilization = numDevices / totalCapacity;
+
+        numNetworks ++;
     }
 
     // static methods
     private static int calculateDevicesFromCIDR(int cidr) {
         return (int)(Math.pow(2,(32-cidr)));
+    }
+
+    public static int getNumNetworks() {
+        return Network.numNetworks;
     }
 
     // object methods
