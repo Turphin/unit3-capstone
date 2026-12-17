@@ -31,7 +31,7 @@ public class Network {
         this.router = new Router(subnet.substring(0, subnet.lastIndexOf(".")) +  ".1");
         this.dnsServer = this.router.getIpAddress();
         this.dhcp = true;
-        this.numDevices = 32;
+        this.numDevices = numDevices;
         this.maxSpeed = 2500.0;
         numNetworks ++;
     }
