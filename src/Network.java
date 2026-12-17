@@ -27,10 +27,12 @@ public class Network {
     // partial args - basic info
     public Network(String subnet, int numDevices) {
         if (subnet.indexOf(".") == -1) {
-            throw new IllegalArgumentException(subnet + "is not a valid subnet in IPv4 notation!");
+            throw new IllegalArgumentException("\"" + subnet + "\" is not a valid subnet in IPv4 notation!");
         }
-
-        if (subnet.indexOf(".") != -1) {
+        if (numDevices > calculateDevicesFromCIDR(24)-2) {
+            throw new IllegalArgumentException("This network can only hold " + String.valueOf(calculateDevicesFromCIDR(24)-2) + " devices, but you listed " + numDevices + " devices!");
+        }
+        
             this.subnet = subnet;
             this.cidr = 24;
             this.router = new Router(subnet.substring(0, subnet.lastIndexOf(".")) +  ".1");
@@ -39,7 +41,6 @@ public class Network {
             this.numDevices = numDevices;
             this.maxSpeed = 2500.0;
             numNetworks ++;
-        }
     }
 
     // all args - overloaded
