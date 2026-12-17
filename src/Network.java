@@ -25,12 +25,12 @@ public class Network {
     }
 
     // partial args - basic info
-    public Network(String subnet, int cidr, boolean dhcp) {
+    public Network(String subnet, int numDevices) {
         this.subnet = subnet;
-        this.cidr = cidr;
-        this.router = new Router("192.168.10.1");
+        this.cidr = 24;
+        this.router = new Router(subnet.substring(0, subnet.lastIndexOf(".")) +  ".1");
         this.dnsServer = this.router.getIpAddress();
-        this.dhcp = dhcp;
+        this.dhcp = true;
         this.numDevices = 32;
         this.maxSpeed = 2500.0;
         numNetworks ++;
@@ -133,7 +133,7 @@ public class Network {
         String result = "";
         result += "Subnet: " + subnet + "/" + cidr + "\n";
         result += "Router: " + router.getIpAddress() + " | DNS Server: " + dnsServer + "\n";
-        result += "Devices: " + numDevices + "/" + this.getTotalCapacity() + " (" + this.getUtilization()*100.0 + "%)";
+        result += "Devices: " + numDevices + "/" + this.getTotalCapacity() + " (" + this.getUtilization()*100 + "%)";
         return result;
     }
 }
