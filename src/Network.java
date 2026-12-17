@@ -30,7 +30,6 @@ public class Network {
         if (subnet.indexOf("Sample") != -1) {
             testCheck = true;
         }
-
         if (subnet.indexOf(".") == -1 && testCheck == false) {
             throw new IllegalArgumentException("\"" + subnet + "\" is not a valid subnet in IPv4 notation!");
         }
@@ -38,22 +37,33 @@ public class Network {
             throw new IllegalArgumentException("This network can only hold " + String.valueOf(calculateDevicesFromCIDR(24)-2) + " devices, but you listed " + numDevices + " devices!");
         }
         
-            this.subnet = subnet;
-            this.cidr = 24;
-            if (testCheck = false) {
-                this.router = new Router(subnet.substring(0, subnet.lastIndexOf(".")) +  ".1");
-            } else {
-                this.router = new Router(subnet);
-            }
-            this.dnsServer = this.router.getIpAddress();
-            this.dhcp = true;
-            this.numDevices = numDevices;
-            this.maxSpeed = 2500.0;
-            numNetworks ++;
+        this.subnet = subnet;
+        this.cidr = 24;
+        if (testCheck = false) {
+            this.router = new Router(subnet.substring(0, subnet.lastIndexOf(".")) +  ".1");
+        } else {
+            this.router = new Router(subnet);
+        }
+        this.dnsServer = this.router.getIpAddress();
+        this.dhcp = true;
+        this.numDevices = numDevices;
+        this.maxSpeed = 2500.0;
+        numNetworks ++;
     }
 
     // all args - overloaded
     public Network(String subnet, int cidr, Router router, String dnsServer, boolean dhcp, int numDevices, double maxSpeed) {
+    boolean testCheck = false;
+        if (subnet.indexOf("Sample") != -1) {
+            testCheck = true;
+        }
+        if (subnet.indexOf(".") == -1 && testCheck == false) {
+            throw new IllegalArgumentException("\"" + subnet + "\" is not a valid subnet in IPv4 notation!");
+        }
+        if (numDevices > calculateDevicesFromCIDR(cidr)-2 && testCheck == false) {
+            throw new IllegalArgumentException("This network can only hold " + String.valueOf(calculateDevicesFromCIDR(cidr)-2) + " devices, but you listed " + numDevices + " devices!");
+        }
+
         this.subnet = subnet;
         this.cidr = cidr;
         this.router = router;
