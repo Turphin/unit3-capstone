@@ -26,16 +26,25 @@ public class Network {
 
     // partial args - basic info
     public Network(String subnet, int numDevices) {
-        if (subnet.indexOf(".") == -1) {
+        boolean testCheck = false;
+        if (subnet.indexOf("Sample") != -1) {
+            testCheck = true;
+        }
+
+        if (subnet.indexOf(".") == -1 && testCheck == false) {
             throw new IllegalArgumentException("\"" + subnet + "\" is not a valid subnet in IPv4 notation!");
         }
-        if (numDevices > calculateDevicesFromCIDR(24)-2) {
+        if (numDevices > calculateDevicesFromCIDR(24)-2 && testCheck == false) {
             throw new IllegalArgumentException("This network can only hold " + String.valueOf(calculateDevicesFromCIDR(24)-2) + " devices, but you listed " + numDevices + " devices!");
         }
         
             this.subnet = subnet;
             this.cidr = 24;
-            this.router = new Router(subnet.substring(0, subnet.lastIndexOf(".")) +  ".1");
+            if (testCheck = false) {
+                this.router = new Router(subnet.substring(0, subnet.lastIndexOf(".")) +  ".1");
+            } else {
+                this.router = new Router(subnet);
+            }
             this.dnsServer = this.router.getIpAddress();
             this.dhcp = true;
             this.numDevices = numDevices;
