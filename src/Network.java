@@ -26,14 +26,20 @@ public class Network {
 
     // partial args - basic info
     public Network(String subnet, int numDevices) {
-        this.subnet = subnet;
-        this.cidr = 24;
-        this.router = new Router(subnet.substring(0, subnet.lastIndexOf(".")) +  ".1");
-        this.dnsServer = this.router.getIpAddress();
-        this.dhcp = true;
-        this.numDevices = numDevices;
-        this.maxSpeed = 2500.0;
-        numNetworks ++;
+        if (subnet.indexOf(".") == -1) {
+            throw new IllegalArgumentException(subnet + "is not a valid subnet in IPv4 notation!");
+        }
+
+        if (subnet.indexOf(".") != -1) {
+            this.subnet = subnet;
+            this.cidr = 24;
+            this.router = new Router(subnet.substring(0, subnet.lastIndexOf(".")) +  ".1");
+            this.dnsServer = this.router.getIpAddress();
+            this.dhcp = true;
+            this.numDevices = numDevices;
+            this.maxSpeed = 2500.0;
+            numNetworks ++;
+        }
     }
 
     // all args - overloaded
